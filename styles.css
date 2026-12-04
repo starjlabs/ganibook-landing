@@ -382,7 +382,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .links {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; gap: 0; margin: 0;
-    background: var(--nav-bg); border-bottom: 1px solid var(--nav-border);
+    background: var(--bg); border-bottom: 1px solid var(--nav-border);
     padding: 8px 28px 16px;
   }
   .links.open { display: flex; }
