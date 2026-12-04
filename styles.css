@@ -364,14 +364,15 @@ section h2 { font-size: 34px; letter-spacing: -.5px; margin-bottom: 10px; color:
 
 /* ---------- Footer ---------- */
 footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
-.foot-in { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14.5px; }
+.foot-in { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12.5px; gap: 20px; flex-wrap: nowrap; }
+.foot-in > span { white-space: nowrap; }
 .foot-tag { color: #22b8e8; }
 .foot-legal a { color: var(--muted); text-decoration: none; }
 .foot-legal a:hover { color: var(--text); text-decoration: underline; }
-.foot-dmca { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.foot-dmca { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; }
 .foot-dmca a { display: inline-flex; }
 .foot-dmca img { display: block; }
-.foot-dmca-text { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.foot-dmca-text { font-size: 12px; font-weight: 600; color: var(--muted); }
 
 /* ---------- Responsive ---------- */
 /* Nav collapse at 1120px (not 1020px): brand + 7 links + CTAs cannot fit
@@ -395,6 +396,11 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .hero-copy h1 { font-size: 44px; }
   .devices { min-height: 0; max-width: 640px; }
   .grid5 { grid-template-columns: repeat(2, 1fr); }
+}
+/* Footer one-line row cannot fit below ~1150px viewport: stack it centred */
+@media (max-width: 1150px) {
+  .foot-in { flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+  .foot-in > span { white-space: normal; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
