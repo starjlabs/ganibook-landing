@@ -101,7 +101,7 @@ a { color: inherit; }
   background: var(--nav-bg); backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--nav-border);
 }
-.nav-in { display: flex; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; position: relative; }
+.nav-in { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; position: relative; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; background: linear-gradient(135deg, #0d1329, #090d1f); border-radius: 14px; padding: 8px 14px 8px 10px; flex-shrink: 0; }
 .brand img { width: 44px; height: 44px; border-radius: 10px; display: block; }
 .brand-t { display: flex; flex-direction: column; line-height: 1.15; }
@@ -109,14 +109,14 @@ a { color: inherit; }
 .brand-t .wm-gani { color: #ffffff; }
 .brand-t .wm-book { background: linear-gradient(90deg, #22d3ee, #3b82f6 55%, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .brand-t em { display: block; font-style: normal; font-weight: 600; font-size: 10px; letter-spacing: 3px; color: #c3c9dc; margin-top: 4px; }
-.links { display: flex; gap: 18px; margin-left: 20px; align-items: center; }
-.links a { text-decoration: none; color: var(--link); font-size: 15px; font-weight: 500; padding: 6px 2px; }
+.links { display: flex; gap: 14px; margin-left: 20px; align-items: center; }
+.links a { text-decoration: none; color: var(--link); font-size: 15px; font-weight: 500; padding: 6px 2px; white-space: nowrap; }
 .links a:hover { color: var(--text); }
 .links a.active { color: var(--text); border-bottom: 2px solid #22b8e8; }
 /* Partner Program pill in the top nav (4 Dec 2026): gold, both themes. It is
    an external link, so the JS active-line wiring (hash links only) never
    touches it. Get Started Free stays the most prominent button. */
-.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 7px 14px; border-radius: 999px; border-bottom: none; white-space: nowrap; }
+.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 6px 12px; border-radius: 999px; border-bottom: none; white-space: nowrap; }
 .links a.nav-partner:hover { color: #3a2a00; }
 .nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 .theme-toggle {
@@ -378,11 +378,10 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
 [data-theme="light"] .foot-partner:hover { background: #1f2f4d; color: #F7D66B; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1020px) {
-  .hero-grid { grid-template-columns: 1fr; padding-top: 48px; }
-  .hero-copy h1 { font-size: 44px; }
-  .devices { min-height: 0; max-width: 640px; }
-  .grid5 { grid-template-columns: repeat(2, 1fr); }
+/* Nav collapse at 1120px (not 1020px): brand + 7 links + CTAs cannot fit
+   on one line below ~1120px even with the trims, so the hamburger menu
+   takes over earlier. The hero stays 2-column until 1020px, as before. */
+@media (max-width: 1120px) {
   .links {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; gap: 0; margin: 0;
@@ -394,6 +393,12 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .links a.active { border-bottom: 1px solid var(--border); border-left: 3px solid #22b8e8; padding-left: 10px; }
   .links a.nav-partner { margin: 10px 0 4px; text-align: center; }
   .hamb { display: inline-flex; }
+}
+@media (max-width: 1020px) {
+  .hero-grid { grid-template-columns: 1fr; padding-top: 48px; }
+  .hero-copy h1 { font-size: 44px; }
+  .devices { min-height: 0; max-width: 640px; }
+  .grid5 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
