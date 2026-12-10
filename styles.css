@@ -116,7 +116,16 @@ a { color: inherit; }
 /* Partner Program pill in the top nav (4 Dec 2026): gold, both themes. It is
    an external link, so the JS active-line wiring (hash links only) never
    touches it. Get Started Free stays the most prominent button. */
-.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 6px 12px; border-radius: 999px; border-bottom: none; white-space: nowrap; }
+.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 6px 12px; border-radius: 999px; border-bottom: none; white-space: nowrap; position: relative; overflow: hidden; }
+/* Partner pill shimmer (prototype 10 Dec 2026, owner suggestion): a soft light
+   sweep across the gold pill every few seconds — transform only, no layout cost. */
+.links a.nav-partner::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  animation: partnerShimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
 .links a.nav-partner:hover { color: #3a2a00; }
 .nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 .theme-toggle {
@@ -512,6 +521,10 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+@keyframes partnerShimmer {
+  0%, 55% { transform: translateX(-120%) skewX(-18deg); }
+  85%, 100% { transform: translateX(340%) skewX(-18deg); }
+}
 
 /* ---------- 1. Hero ---------- */
 /* Subtle animated gradient: a second glow layer breathing slowly
@@ -619,6 +632,7 @@ html.anim-on .fcard.in-view .fic { animation: iconPop .5s ease .1s both; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero::after,
+  .links a.nav-partner::after,
   .hero-copy > .greet, .hero-copy h1 .b-grad, .hero-copy h1 .g-grad,
   .hero-copy h1 .line2, .hero-copy > .sub, .hero-copy > .partner-card,
   .hero-copy > .trial-card, .hero-copy > .cta-row, .hero-copy > .micro,
