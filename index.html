@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="GaniBook — Know Your Money">
 <meta name="twitter:description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Enjoy all features free during our launch trial — no payment required to start.">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="styles.css?v=20261204">
+<link rel="stylesheet" href="styles.css?v=20261210">
 </head>
 <body>
 
@@ -133,9 +133,29 @@
         </div>
         <div class="ph-nav"><span class="on">⌂<em>Home</em></span><span>≣<em>Trans.</em></span><span>▭<em>Accts</em></span><span>◫<em>Reports</em></span><span>⋯<em>More</em></span></div>
       </div>
+
+      <!-- Animation prototype (10 Dec 2026): floating info chips around the
+           dashboard mockup. Values are copied from the mockup itself. -->
+      <div class="chip chip-a"><span>💰</span><div><em>Total Balance</em><b>$128,450</b></div></div>
+      <div class="chip chip-b"><span>📈</span><div><em>Money In</em><b>$85,600</b></div></div>
+      <div class="chip chip-c"><span>💼</span><div><em>Salary</em><b class="g">+50,000</b></div></div>
     </div>
   </div>
 </header>
+
+<!-- Animation prototype (10 Dec 2026): scrolling feature strip.
+     Only existing, available feature names. Second sequence is an exact
+     duplicate for a seamless loop. -->
+<div class="feature-strip" aria-label="GaniBook features">
+  <div class="strip-track">
+    <div class="strip-seq">
+      <span>Expenses</span><i>✦</i><span>Budgets</span><i>✦</i><span>Multiple Accounts</span><i>✦</i><span>Lending</span><i>✦</i><span>Borrowing</span><i>✦</i><span>Debt Repayments</span><i>✦</i><span>Passbook</span><i>✦</i>
+    </div>
+    <div class="strip-seq" aria-hidden="true">
+      <span>Expenses</span><i>✦</i><span>Budgets</span><i>✦</i><span>Multiple Accounts</span><i>✦</i><span>Lending</span><i>✦</i><span>Borrowing</span><i>✦</i><span>Debt Repayments</span><i>✦</i><span>Passbook</span><i>✦</i>
+    </div>
+  </div>
+</div>
 
 <section class="features" id="features">
   <div class="wrap">
@@ -332,6 +352,31 @@
       if (sec) spy.observe(sec);
     }
   }
+})();
+</script>
+
+<script>
+/* Landing animation prototype (10 Dec 2026): feature-card reveal on scroll.
+   No-JS / no-IntersectionObserver fallback keeps all cards visible:
+   the hidden starting state only applies once this script adds .anim-on. */
+(function () {
+  var root = document.documentElement;
+  root.classList.add('anim-on');
+  var cards = document.querySelectorAll('.fcard');
+  if (!cards.length) return;
+  function revealAll() {
+    for (var i = 0; i < cards.length; i++) cards[i].classList.add('in-view');
+  }
+  if (!('IntersectionObserver' in window)) { revealAll(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add('in-view');
+        io.unobserve(entries[i].target);
+      }
+    }
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  for (var j = 0; j < cards.length; j++) io.observe(cards[j]);
 })();
 </script>
 

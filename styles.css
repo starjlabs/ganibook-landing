@@ -470,3 +470,169 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
 .gb-cookie-btn { padding: 8px 22px; font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer; }
 .gb-cookie-ok { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
 .gb-cookie-no { background: var(--border-soft); color: var(--text); border: 1px solid var(--border); }
+
+/* ============================================================
+   LANDING ANIMATION PROTOTYPE (10 Dec 2026) — PREVIEW ONLY
+   Hero entrance + floating chips, feature-card reveal on scroll,
+   scrolling feature strip. Plain CSS + vanilla JS, no libraries.
+   All motion is transform / opacity only (compositor-friendly).
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroZoomIn {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes devicesIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes heroGlow {
+  from { opacity: .45; }
+  to { opacity: .9; }
+}
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(12px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes chipFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes iconPop {
+  0% { transform: scale(.55); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes stripScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 1. Hero ---------- */
+/* Subtle animated gradient: a second glow layer breathing slowly
+   (opacity only). Content sits above it via .hero-grid. */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  opacity: .65;
+  background:
+    radial-gradient(700px 380px at 18% 8%, rgba(47,143,255,.20), transparent 60%),
+    radial-gradient(700px 380px at 85% 70%, rgba(122,63,240,.18), transparent 60%);
+  animation: heroGlow 12s ease-in-out infinite alternate;
+}
+.hero-grid { position: relative; z-index: 1; }
+
+/* Logo/tagline + copy: soft fade-in, staggered. Heading spans enter
+   one after another (staggered text entrance). */
+.hero-copy > .greet { animation: heroFadeUp .7s ease .05s both; }
+.hero-copy h1 .b-grad { display: inline-block; animation: heroFadeUp .7s ease .15s both; }
+.hero-copy h1 .g-grad { display: inline-block; animation: heroFadeUp .7s ease .25s both; }
+.hero-copy h1 .line2 { animation: heroFadeUp .7s ease .35s both; }
+.hero-copy > .sub { animation: heroFadeUp .7s ease .45s both; }
+.hero-copy > .partner-card { animation: heroFadeUp .7s ease .55s both; }
+.hero-copy > .trial-card { animation: heroFadeUp .7s ease .65s both; }
+.hero-copy > .cta-row { animation: heroFadeUp .7s ease .75s both; }
+.hero-copy > .micro { animation: heroFadeUp .7s ease .85s both; }
+.hero-copy > .trust { animation: heroFadeUp .7s ease .95s both; }
+
+/* Get Started button: gentle zoom-in (inside the fading cta-row). */
+.cta-row .btn.primary { animation: heroZoomIn .6s ease .8s both; }
+
+/* Dashboard preview: slides in smoothly from the side. */
+.devices { animation: devicesIn .9s ease .25s both; }
+
+/* Floating info chips around the dashboard mockup (values copied from
+   the mockup itself). Gentle up-down float, staggered start. */
+.chip {
+  position: absolute; z-index: 2;
+  display: flex; align-items: center; gap: 9px;
+  background: var(--card); border: 1px solid var(--border-soft);
+  border-radius: 14px; padding: 9px 13px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.35);
+  font-size: 12px; line-height: 1.3; white-space: nowrap;
+  animation: chipIn .7s ease both, chipFloat 6s ease-in-out 1.4s infinite;
+}
+.chip span { font-size: 17px; line-height: 1; }
+.chip em { display: block; font-style: normal; color: var(--muted); font-size: 10.5px; }
+.chip b { font-size: 13.5px; color: var(--text); }
+.chip b.g { color: #4ade80; }
+.chip-a { top: -4px; left: 8px; animation-delay: .55s, 1.5s; }
+.chip-b { top: 46%; left: -12px; animation-delay: .7s, 1.6s; }
+.chip-c { bottom: 2%; left: 18%; animation-delay: .85s, 1.7s; }
+
+/* ---------- 2. Feature cards: staggered fade-up on scroll ---------- */
+/* Hidden starting state only applies once JS adds .anim-on to <html>,
+   so no-JS visitors always see the cards. */
+html.anim-on .fcard { opacity: 0; transform: translateY(26px); }
+html.anim-on .fcard.in-view {
+  opacity: 1; transform: translateY(0);
+  transition: opacity .65s ease, transform .65s ease, border-color .18s ease, box-shadow .18s ease;
+}
+html.anim-on .fcard:nth-child(1).in-view { transition-delay: 0s; }
+html.anim-on .fcard:nth-child(2).in-view { transition-delay: 90ms; }
+html.anim-on .fcard:nth-child(3).in-view { transition-delay: 180ms; }
+html.anim-on .fcard:nth-child(4).in-view { transition-delay: 270ms; }
+html.anim-on .fcard:nth-child(5).in-view { transition-delay: 360ms; }
+/* Hover must not inherit the entrance delay. */
+html.anim-on .fcard.in-view:hover { transition-delay: 0s; }
+/* Hover lift + slight scale (additive: the base hover rule stays as is). */
+.fcard:hover { transform: translateY(-4px) scale(1.02); }
+/* Icon subtle pop as its card enters view. */
+html.anim-on .fcard.in-view .fic { animation: iconPop .5s ease .1s both; }
+
+/* ---------- 3. Scrolling feature strip (below the hero) ---------- */
+.feature-strip {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--strip-bg);
+  padding: 12px 0;
+}
+.strip-track {
+  display: flex; width: max-content;
+  will-change: transform;
+  animation: stripScroll 30s linear infinite;
+}
+.strip-seq {
+  display: flex; align-items: center; gap: 28px;
+  padding-right: 28px; white-space: nowrap;
+}
+.strip-seq span { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: .4px; }
+.strip-seq i { font-style: normal; color: #2f8fff; font-size: 12px; }
+/* Pause on hover (desktop). */
+.feature-strip:hover .strip-track { animation-play-state: paused; }
+
+/* ---------- Prototype responsive ---------- */
+@media (max-width: 640px) {
+  /* Laptop mockup is hidden on phones, so the chips have nothing to
+     float around — hide them instead of overlapping the phone mockup. */
+  .chip { display: none; }
+  .strip-track { animation-duration: 38s; }
+  .strip-seq span { font-size: 14px; }
+}
+
+/* ---------- Reduced motion: everything still, content fully visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero::after,
+  .hero-copy > .greet, .hero-copy h1 .b-grad, .hero-copy h1 .g-grad,
+  .hero-copy h1 .line2, .hero-copy > .sub, .hero-copy > .partner-card,
+  .hero-copy > .trial-card, .hero-copy > .cta-row, .hero-copy > .micro,
+  .hero-copy > .trust, .cta-row .btn.primary, .devices, .chip {
+    animation: none !important;
+  }
+  .hero-copy > .greet, .hero-copy h1 .b-grad, .hero-copy h1 .g-grad,
+  .hero-copy h1 .line2, .hero-copy > .sub, .hero-copy > .partner-card,
+  .hero-copy > .trial-card, .hero-copy > .cta-row, .hero-copy > .micro,
+  .hero-copy > .trust, .devices, .chip {
+    opacity: 1 !important; transform: none !important;
+  }
+  html.anim-on .fcard { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html.anim-on .fcard.in-view .fic { animation: none !important; }
+  .strip-track { animation: none !important; }
+  .feature-strip { overflow-x: auto; }
+}
