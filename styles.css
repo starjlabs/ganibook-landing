@@ -116,7 +116,7 @@ a { color: inherit; }
 /* Partner Program pill in the top nav (4 Dec 2026): gold, both themes. It is
    an external link, so the JS active-line wiring (hash links only) never
    touches it. Get Started Free stays the most prominent button. */
-.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 6px 12px; border-radius: 999px; border-bottom: none; white-space: nowrap; position: relative; animation: heroZoomIn .6s ease .5s both, partnerGlow 3s ease-in-out 1.2s infinite; }
+.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 6px 12px; border-radius: 999px; border-bottom: none; white-space: nowrap; position: relative; box-shadow: 0 0 16px rgba(232,169,28,.55); animation: heroZoomIn .6s ease .5s both; }
 .links a.nav-partner:hover { color: #3a2a00; }
 .nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
 .theme-toggle {
@@ -198,8 +198,8 @@ a { color: inherit; }
   flex: none; background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00;
   padding: 11px 18px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
   text-decoration: none; white-space: nowrap;
-  position: relative;
-  animation: heroZoomIn .6s ease .9s both, partnerGlow 3s ease-in-out 1.6s infinite;
+  position: relative; box-shadow: 0 0 16px rgba(232,169,28,.55);
+  animation: heroZoomIn .6s ease .9s both;
 }
 .close-band .trial-card { margin: 0 auto 30px; text-align: left; }
 @media (max-width: 560px) {
@@ -513,10 +513,6 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
 @keyframes stripScroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
-}
-@keyframes partnerGlow {
-  0%, 100% { box-shadow: 0 0 0 rgba(232,169,28,0); }
-  50% { box-shadow: 0 0 18px rgba(232,169,28,.65); }
 }
 
 /* ---------- 1. Hero ---------- */
