@@ -120,10 +120,10 @@ a { color: inherit; }
 /* Partner pill shimmer (prototype 10 Dec 2026, owner suggestion): a soft light
    sweep across the gold pill every few seconds — transform only, no layout cost. */
 .links a.nav-partner::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent);
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent);
   transform: translateX(-120%) skewX(-18deg);
-  animation: partnerShimmer 3.5s ease-in-out infinite;
+  animation: partnerShimmer 2.5s ease-in-out infinite;
   pointer-events: none;
 }
 .links a.nav-partner:hover { color: #3a2a00; }
@@ -212,10 +212,10 @@ a { color: inherit; }
 /* Become a Partner button: same soft shimmer as the nav pill, so both
    Partner elements feel special (owner feedback, 10 Dec 2026). */
 .btn-gold::after {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent);
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 60%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent);
   transform: translateX(-120%) skewX(-18deg);
-  animation: partnerShimmer 3.5s ease-in-out infinite;
+  animation: partnerShimmer 2.5s ease-in-out infinite;
   pointer-events: none;
 }
 .close-band .trial-card { margin: 0 auto 30px; text-align: left; }
