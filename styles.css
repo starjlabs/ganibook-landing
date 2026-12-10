@@ -116,7 +116,7 @@ a { color: inherit; }
 /* Partner Program pill in the top nav (4 Dec 2026): gold, both themes. It is
    an external link, so the JS active-line wiring (hash links only) never
    touches it. Get Started Free stays the most prominent button. */
-.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 6px 12px; border-radius: 999px; border-bottom: none; white-space: nowrap; position: relative; overflow: hidden; }
+.links a.nav-partner { background: linear-gradient(135deg, #f7d774, #e8a91c); color: #3a2a00; font-weight: 700; padding: 6px 12px; border-radius: 999px; border-bottom: none; white-space: nowrap; position: relative; overflow: hidden; animation: heroZoomIn .6s ease .5s both; }
 /* Partner pill shimmer (prototype 10 Dec 2026, owner suggestion): a soft light
    sweep across the gold pill every few seconds — transform only, no layout cost. */
 .links a.nav-partner::after {
@@ -208,6 +208,7 @@ a { color: inherit; }
   padding: 11px 18px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
   text-decoration: none; white-space: nowrap;
   position: relative; overflow: hidden;
+  animation: heroZoomIn .6s ease .9s both;
 }
 /* Become a Partner button: same soft shimmer as the nav pill, so both
    Partner elements feel special (owner feedback, 10 Dec 2026). */
@@ -642,7 +643,7 @@ html.anim-on .fcard.in-view .fic { animation: iconPop .5s ease .1s both; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero::after,
-  .links a.nav-partner::after, .btn-gold::after,
+  .links a.nav-partner, .links a.nav-partner::after, .btn-gold, .btn-gold::after,
   .hero-copy > .greet, .hero-copy h1 .b-grad, .hero-copy h1 .g-grad,
   .hero-copy h1 .line2, .hero-copy > .sub, .hero-copy > .partner-card,
   .hero-copy > .trial-card, .hero-copy > .cta-row, .hero-copy > .micro,
@@ -652,7 +653,7 @@ html.anim-on .fcard.in-view .fic { animation: iconPop .5s ease .1s both; }
   .hero-copy > .greet, .hero-copy h1 .b-grad, .hero-copy h1 .g-grad,
   .hero-copy h1 .line2, .hero-copy > .sub, .hero-copy > .partner-card,
   .hero-copy > .trial-card, .hero-copy > .cta-row, .hero-copy > .micro,
-  .hero-copy > .trust, .devices, .chip {
+  .hero-copy > .trust, .devices, .chip, .links a.nav-partner, .btn-gold {
     opacity: 1 !important; transform: none !important;
   }
   html.anim-on .fcard { opacity: 1 !important; transform: none !important; transition: none !important; }
