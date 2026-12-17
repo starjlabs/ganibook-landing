@@ -253,7 +253,9 @@
     } catch (e) {}
     var links = document.querySelectorAll('a[href^="' + APP_URL + '"]');
     for (var i = 0; i < links.length; i++) {
-      links[i].setAttribute('href', APP_URL + '/?theme=' + t + '&src=' + encodeURIComponent(src));
+      // Preserve the signup flag on Get Started links (Mockup A).
+      var signup = links[i].getAttribute('href').indexOf('signup=1') !== -1 ? '&signup=1' : '';
+      links[i].setAttribute('href', APP_URL + '/?theme=' + t + '&src=' + encodeURIComponent(src) + signup);
     }
   }
   paintAppLinks();
