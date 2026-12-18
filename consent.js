@@ -125,7 +125,7 @@
     if (choice === 'accepted') { loadTags(); return; }
     if (choice === 'declined') { return; }
     /* First EU/UK visit (or unknown country): show the notice, load nothing. */
-    showNotice();
+    /* New cookie banner in index.html handles consent. */
   }
 
   /* This script runs in <head>; the notice needs <body>, so wait for it. */
