@@ -5,15 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GaniBook — Know Your Money</title>
-<meta name="description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Enjoy all features free during our launch trial — no payment required to start.">
+<meta name="description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Track income, expenses, lending, borrowing and debt repayments in one simple app.">
 <link rel="canonical" href="https://ganibook.com/">
 <meta property="og:title" content="GaniBook — Know Your Money">
-<meta property="og:description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Enjoy all features free during our launch trial — no payment required to start.">
+<meta property="og:description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Track income, expenses, lending, borrowing and debt repayments in one simple app.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ganibook.com/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="GaniBook — Know Your Money">
-<meta name="twitter:description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Enjoy all features free during our launch trial — no payment required to start.">
+<meta name="twitter:description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Track income, expenses, lending, borrowing and debt repayments in one simple app.">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="styles.css?v=20261204">
 </head>
@@ -49,15 +49,6 @@
       <span class="greet"><span id="greetIcon">☀️</span>&nbsp; <span id="greetText">Good Evening</span></span>
       <h1><span class="b-grad">Know Your</span> <span class="g-grad">Money.</span><span class="line2">Manage It With Clarity.</span></h1>
       <p class="sub">Track income, expenses, lending, borrowing, debt repayments and more — all in one simple and beautiful app.</p>
-      <div class="partner-card">
-        <span class="partner-icon">📣</span>
-        <div class="pc-text"><b>Have an audience?</b><span>Join the GaniBook Partner Program and earn rewards for referrals.</span></div>
-        <a class="btn-gold" href="https://partners.ganibook.com" target="_blank" rel="noopener">Become a Partner →</a>
-      </div>
-      <div class="trial-card">
-        <span class="trial-icon">🎁</span>
-        <p>Enjoy all features free during our launch trial.<br>No payment required to start.</p>
-      </div>
       <div class="cta-row">
         <a class="btn primary lg" href="https://app.ganibook.com/?signup=1">Get Started Free <span class="arr">→</span></a>
         <a class="btn outline lg" href="#how"><span class="play">▶</span> See How It Works</a>
@@ -88,12 +79,12 @@
             <div class="d-main">
               <div class="d-top"><span class="d-greet">Hello</span><span class="d-month">▾ This Month</span></div>
               <div class="d-cards">
-                <div class="dc blue"><span>Total Balance</span><b>$128,450</b></div>
-                <div class="dc green"><span>Money In</span><b>$85,600</b></div>
-                <div class="dc red"><span>Expenses</span><b>$42,300</b></div>
-                <div class="dc violet"><span>Money Lent</span><b>$18,000</b></div>
-                <div class="dc amber"><span>Borrowed Money</span><b>$25,000</b></div>
-                <div class="dc rose"><span>Total Liabilities</span><b>$43,000</b></div>
+                <div class="dc blue"><span>Total Balance</span><b><span class="amt" data-v="128,450">₹128,450</span></b></div>
+                <div class="dc green"><span>Money In</span><b><span class="amt" data-v="85,600">₹85,600</span></b></div>
+                <div class="dc red"><span>Expenses</span><b><span class="amt" data-v="42,300">₹42,300</span></b></div>
+                <div class="dc violet"><span>Money Lent</span><b><span class="amt" data-v="18,000">₹18,000</span></b></div>
+                <div class="dc amber"><span>Borrowed Money</span><b><span class="amt" data-v="25,000">₹25,000</span></b></div>
+                <div class="dc rose"><span>Total Liabilities</span><b><span class="amt" data-v="43,000">₹43,000</span></b></div>
               </div>
               <div class="d-panels">
                 <div class="dp">
@@ -122,10 +113,10 @@
         <div class="ph-status"><span>9:41</span><span>●●●</span></div>
         <div class="ph-brand"><img src="logo.png" alt="GaniBook"><b><span class="wm-w">Gani</span><span class="wm-g">Book</span></b><span>☰</span></div>
         <div class="ph-greet">Hello</div>
-        <div class="ph-bal"><span>Total Balance</span><b>$128,450</b></div>
+        <div class="ph-bal"><span>Total Balance</span><b><span class="amt" data-v="128,450">₹128,450</span></b></div>
         <div class="ph-row">
-          <div class="ph-mini g"><span>Money In</span><b>$85,600</b></div>
-          <div class="ph-mini r"><span>Expenses</span><b>$42,300</b></div>
+          <div class="ph-mini g"><span>Money In</span><b><span class="amt" data-v="85,600">₹85,600</span></b></div>
+          <div class="ph-mini r"><span>Expenses</span><b><span class="amt" data-v="42,300">₹42,300</span></b></div>
         </div>
         <div class="ph-row">
           <div class="ph-tile">▭<span>Accounts</span></div>
@@ -137,6 +128,9 @@
   </div>
 </header>
 
+<style>.ticker{max-width:1180px;margin:0 auto;padding:0 20px}.ticker-in{border:1px solid rgba(120,170,255,.4);border-radius:999px;padding:12px 18px;display:flex;align-items:center;gap:14px}.ticker .arr{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(120,170,255,.5);background:transparent;color:inherit;cursor:pointer}.ticker-view{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.ticker-track{display:flex;gap:34px;width:max-content;white-space:nowrap;animation:tick 26s linear infinite}.ticker:hover .ticker-track{animation-play-state:paused}@keyframes tick{to{transform:translateX(-50%)}}.ticker .ic{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-right:8px;vertical-align:middle}</style>
+<div class="ticker"><div class="ticker-in"><button class="arr" aria-label="Previous">‹</button><div class="ticker-view"><div class="ticker-track" id="tickerTrack"></div></div><button class="arr" aria-label="Next">›</button></div></div>
+<script>(function(){var items=[['#22c55e','↓','Track Income'],['#ef4444','↑','Manage Expenses'],['#eab308','✎','Lending & Borrowing'],['#a855f7','▦','Debt Repayments'],['#3b82f6','⇄','Multiple Accounts']];var h=items.concat(items).map(function(i){return '<span><span class="ic" style="background:'+i[0]+'">'+i[1]+'</span>'+i[2]+'</span>'}).join('');document.getElementById('tickerTrack').innerHTML=h;})();</script>
 <section class="features" id="features">
   <div class="wrap">
     <div class="grid5">
@@ -178,7 +172,7 @@
 <section class="faq" id="faq">
   <div class="wrap">
     <h2>Questions, answered</h2>
-    <div class="qa"><h3>Is GaniBook free?</h3><p>GaniBook is a subscription-based money manager. You can enjoy all features free during our launch trial, with no payment required to get started.</p></div>
+    <div class="qa"><h3>Is GaniBook free?</h3><p>GaniBook is a subscription-based money manager. You can start free and explore the app. No card is required to get started.</p></div>
     <div class="qa"><h3>Do I need to connect my bank account?</h3><p>No. GaniBook is manual by design: you record entries yourself. Nothing to connect, nothing to sync, nothing to leak.</p></div>
     <div class="qa"><h3>Is my data private?</h3><p>Your data belongs to you. We never ask for account numbers, card numbers, PINs or OTPs — those stay only with you.</p></div>
     <div class="qa"><h3>What can I track?</h3><p>Income, expenses, money lent and borrowed, debt repayments and transfers — across cash, bank, cards, wallets and UPI — with reports and visual insights.</p></div>
@@ -189,10 +183,6 @@
   <div class="wrap">
     <div class="close-band">
       <h2>Take control of your money today.</h2>
-      <div class="trial-card">
-        <span class="trial-icon">🎁</span>
-        <p>Enjoy all features free during our launch trial.<br>No payment required to start.</p>
-      </div>
       <a class="btn primary lg" href="https://app.ganibook.com/?signup=1">Get Started Free <span class="arr">→</span></a>
       <p class="micro">No Card Required</p>
     </div>
@@ -337,5 +327,8 @@
 })();
 </script>
 
-</body>
+<style>.cookie-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;margin:0;z-index:99;background:#fff;color:#111;border:1px solid rgba(120,170,255,.35);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:14px 16px;display:flex;gap:12px;align-items:center;width:min(380px,92vw);max-width:92vw;font-size:13px;box-sizing:border-box}.cookie-bar button{cursor:pointer;border-radius:999px;padding:8px 16px;border:0;font-weight:700}.cookie-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}.cookie-card{background:#fff;color:#111;border-radius:20px;padding:24px;max-width:440px;width:92%}@media(max-width:640px){.cookie-bar{left:50%;bottom:12px;width:92vw}}</style>
+<div class="cookie-bar" id="cookieBar"><span>🍪 <b>Cookies help us improve.</b></span><button id="cookieSettings" aria-label="Cookie settings">⚙️</button><button id="cookieAccept" style="background:#111;color:#fff">Accept</button></div>
+<div class="cookie-modal" id="cookieModal"><div class="cookie-card"><button id="cookieClose" aria-label="Close" style="float:right;border:0;background:none;font-size:22px;cursor:pointer">✕</button><h3 style="margin-top:0">Cookie preferences</h3><p>Choose which optional cookies GaniBook may use. You can change this at any time.</p><p><b>Essential &amp; functional</b><span style="float:right;background:#22c55e;color:#fff;border-radius:999px;padding:2px 12px">●</span><br><small>Site security, your consent choice, and functional cookies. Required for the site to work.</small></p><p><b>Analytics</b><label style="float:right"><input type="checkbox" id="cookieAnalytics"></label><br><small>Google Analytics helps us understand how the site is used.</small></p><p style="text-align:center"><a href="/privacy">Cookie Policy</a></p><div style="display:flex;gap:12px"><button id="cookieReject" style="flex:1;padding:12px;border-radius:999px;border:1px solid #ccc;background:#fff">Reject all</button><button id="cookieSave" style="flex:1;padding:12px;border-radius:999px;border:0;background:#111;color:#fff;font-weight:700">Save preferences</button></div></div></div>
+<script>(function(){var bar=document.getElementById('cookieBar'),modal=document.getElementById('cookieModal');function done(v){try{localStorage.setItem('gb-cookie-consent',v==='essential'?'declined':'accepted')}catch(e){}bar.style.display='none';modal.style.display='none';location.reload()}try{if(location.search.indexOf('cookie=show')>-1)localStorage.removeItem('gb-cookie-consent');history.replaceState(null,'',location.pathname);if(localStorage.getItem('gb-cookie-consent'))bar.style.display='none'}catch(e){}document.getElementById('cookieAccept').onclick=function(){done('all')};document.getElementById('cookieSettings').onclick=function(){modal.style.display='flex'};var cc=document.getElementById('cookieClose');if(cc)cc.onclick=function(){modal.style.display='none'};document.getElementById('cookieReject').onclick=function(){done('essential')};document.getElementById('cookieSave').onclick=function(){done(document.getElementById('cookieAnalytics').checked?'analytics':'essential')};var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var sym='₹';if(/America|New_York|Chicago|Los_Angeles/.test(tz))sym='$';else if(/London/.test(tz))sym='£';else if(/Europe/.test(tz))sym='€';document.querySelectorAll('.amt').forEach(function(el){el.textContent=sym+el.dataset.v});})();</script><style>body{padding-bottom:90px}</style></body>
 </html>

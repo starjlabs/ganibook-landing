@@ -114,18 +114,12 @@
   }
 
   function run() {
-    var country = getCountry();
-    var needsNotice = !country || EU_UK.indexOf(country) !== -1;
-    if (!needsNotice) {
-      /* USA, India and everywhere else: analytics as before, no notice. */
-      loadTags();
-      return;
-    }
+    /* All countries: analytics only after consent. */
     var choice = getStoredChoice();
     if (choice === 'accepted') { loadTags(); return; }
     if (choice === 'declined') { return; }
     /* First EU/UK visit (or unknown country): show the notice, load nothing. */
-    showNotice();
+    /* New cookie banner in index.html handles consent. */
   }
 
   /* This script runs in <head>; the notice needs <body>, so wait for it. */
