@@ -265,7 +265,7 @@
 
   // The app lives on a different site, so pass the chosen theme along in the
   // link itself (?theme=light|dark) — localStorage can't cross sites.
-  var APP_URL = 'https://app.ganibook.com';
+  var APP_URL = window.location.hostname.indexOf('staging') === 0 ? 'https://staging-app.ganibook.com' : 'https://app.ganibook.com';
   function paintAppLinks() {
     var t = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     var src = 'landing';

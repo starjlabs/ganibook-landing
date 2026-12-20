@@ -28,11 +28,13 @@
 
   /* Staging uses a separate GA4 test property so test traffic never
      contaminates production analytics reports. */
-  var GA_ID = window.location.hostname === 'staging.ganibook.com'
-    ? 'G-H1LDHLVXMZ'
-    : 'G-QWX0BM4P8J';
+  var IS_STAGING = window.location.hostname.indexOf('staging') === 0;
+  var GA_ID = IS_STAGING ? 'G-H1LDHLVXMZ' : 'G-QWX0BM4P8J';
   var CLARITY_ID = 'zchx7rn12n';
-  var CONSENT_KEY = 'gb-cookie-consent';
+  /* Staging consent is fully separate from production consent. */
+  var CONSENT_KEY = IS_STAGING
+    ? 'gb-cookie-consent-staging'
+    : 'gb-cookie-consent';
 
   /* EU 27 + UK — the only regions that see the notice. */
   var EU_UK = [
