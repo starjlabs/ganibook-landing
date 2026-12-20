@@ -26,7 +26,11 @@
 (function () {
   'use strict';
 
-  var GA_ID = 'G-QWX0BM4P8J';
+  /* Staging uses a separate GA4 test property so test traffic never
+     contaminates production analytics reports. */
+  var GA_ID = window.location.hostname === 'staging.ganibook.com'
+    ? 'G-H1LDHLVXMZ'
+    : 'G-QWX0BM4P8J';
   var CLARITY_ID = 'zchx7rn12n';
   var CONSENT_KEY = 'gb-cookie-consent';
 
