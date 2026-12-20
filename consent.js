@@ -59,6 +59,13 @@
   }
 
   function getStoredChoice() {
+    /* Shared-domain cookie wins over stale landing localStorage, so an
+       app-side revoke is honoured here too. */
+    var shared = getCookie(CONSENT_KEY);
+    if (shared === 'accepted' || shared === 'declined') {
+      try { window.localStorage.setItem(CONSENT_KEY, shared); } catch (e) {}
+      return shared;
+    }
     try { return window.localStorage.getItem(CONSENT_KEY) || ''; }
     catch (e) { return ''; }
   }
