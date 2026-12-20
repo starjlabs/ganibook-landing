@@ -168,7 +168,7 @@
       var p = new URLSearchParams(window.location.search).get('src');
       if (p && /^[a-z0-9]+$/i.test(p)) src = p.toLowerCase();
     } catch (e) {}
-    var links = document.querySelectorAll('a[href^="' + APP_URL + '"]');
+    var links = document.querySelectorAll('a[href^="https://app.ganibook.com"], a[href^="https://staging-app.ganibook.com"]');
     for (var i = 0; i < links.length; i++) {
       links[i].setAttribute('href', APP_URL + '/?theme=' + t + '&src=' + encodeURIComponent(src));
     }
@@ -179,7 +179,7 @@
     var t = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     try { window.name = 'gb-theme:' + t; } catch (e) {}
   }
-  var appLinks = document.querySelectorAll('a[href^="' + APP_URL + '"]');
+  var appLinks = document.querySelectorAll('a[href^="https://app.ganibook.com"], a[href^="https://staging-app.ganibook.com"]');
   for (var k = 0; k < appLinks.length; k++) {
     appLinks[k].addEventListener('click', armThemeName);
   }
