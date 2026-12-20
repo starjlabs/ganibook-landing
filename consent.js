@@ -26,9 +26,15 @@
 (function () {
   'use strict';
 
-  var GA_ID = 'G-QWX0BM4P8J';
+  /* Staging uses a separate GA4 test property so test traffic never
+     contaminates production analytics reports. */
+  var IS_STAGING = window.location.hostname.indexOf('staging') === 0;
+  var GA_ID = IS_STAGING ? 'G-H1LDHLVXMZ' : 'G-QWX0BM4P8J';
   var CLARITY_ID = 'zchx7rn12n';
-  var CONSENT_KEY = 'gb-cookie-consent';
+  /* Staging consent is fully separate from production consent. */
+  var CONSENT_KEY = IS_STAGING
+    ? 'gb-cookie-consent-staging'
+    : 'gb-cookie-consent';
 
   /* EU 27 + UK — the only regions that see the notice. */
   var EU_UK = [
@@ -53,6 +59,13 @@
   }
 
   function getStoredChoice() {
+    /* Shared-domain cookie wins over stale landing localStorage, so an
+       app-side revoke is honoured here too. */
+    var shared = getCookie(CONSENT_KEY);
+    if (shared === 'accepted' || shared === 'declined') {
+      try { window.localStorage.setItem(CONSENT_KEY, shared); } catch (e) {}
+      return shared;
+    }
     try { return window.localStorage.getItem(CONSENT_KEY) || ''; }
     catch (e) { return ''; }
   }
