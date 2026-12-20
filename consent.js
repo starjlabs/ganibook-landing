@@ -60,6 +60,12 @@
   function storeChoice(value) {
     try { window.localStorage.setItem(CONSENT_KEY, value); }
     catch (e) { /* storage unavailable — choice lasts for this visit only */ }
+    /* Shared-domain cookie so app.ganibook.com reads the same consent.
+       Consent value only, no personal data. */
+    try {
+      document.cookie = CONSENT_KEY + '=' + value +
+        '; domain=.ganibook.com; path=/; max-age=31536000; Secure; SameSite=Lax';
+    } catch (e) { /* cookie unavailable */ }
   }
 
   /* Inject the analytics tags, exactly as they were hardcoded before. */
