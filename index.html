@@ -237,15 +237,23 @@
     // forward it to the app so signup attribution survives. Otherwise default
     // to 'landing'. The app validates the value (lib/signupSources.ts).
     var src = 'landing';
+    var utm = '';
     try {
-      var p = new URLSearchParams(window.location.search).get('src');
+      var params = new URLSearchParams(window.location.search);
+      var p = params.get('src');
       if (p && /^[a-z0-9]+$/i.test(p)) src = p.toLowerCase();
+      var forwarded = new URLSearchParams();
+      params.forEach(function (value, key) {
+        if (key.indexOf('utm_') === 0 && value) forwarded.append(key, value);
+      });
+      var utmQuery = forwarded.toString();
+      if (utmQuery) utm = '&' + utmQuery;
     } catch (e) {}
     var links = document.querySelectorAll('a[href^="https://app.ganibook.com"], a[href^="https://staging-app.ganibook.com"]');
     for (var i = 0; i < links.length; i++) {
       // Preserve the signup flag on Get Started links (Mockup A).
       var signup = links[i].getAttribute('href').indexOf('signup=1') !== -1 ? '&signup=1' : '';
-      links[i].setAttribute('href', APP_URL + '/?theme=' + t + '&src=' + encodeURIComponent(src) + signup);
+      links[i].setAttribute('href', APP_URL + '/?theme=' + t + '&src=' + encodeURIComponent(src) + signup + utm);
     }
   }
   paintAppLinks();
