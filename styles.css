@@ -408,7 +408,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .wrap { padding-left: 20px; padding-right: 20px; }
   section { padding: 52px 0; }
   .wrap.nav-in { gap: 10px; padding-top: 24px; padding-bottom: 24px; }
-  .wrap.hero-grid { padding-top: 44px; }
+  .wrap.hero-grid { padding-top: 32px; }
   .brand { gap: 8px; min-width: 0; }
   .nav-cta { gap: 8px; }
   .hamb { width: 38px; height: 38px; font-size: 18px; }
@@ -416,7 +416,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .nav-cta .btn.primary.sm { padding: 10px 14px; font-size: 13px; }
   .brand img { width: 38px; height: 38px; }
   .brand-t strong { font-size: 18px; }
-  .brand-t em { display: none; }
+  .brand-t em { display: block; font-size: 7px; letter-spacing: 1.2px; margin-top: 2px; white-space: nowrap; }
   .hero-copy h1 { font-size: 37px; letter-spacing: -.5px; }
   .sub { font-size: 16px; }
   .cta-row .btn.lg { width: 100%; justify-content: center; }
@@ -437,7 +437,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
 @media (max-width: 460px) {
   .wrap { padding-left: 12px; padding-right: 12px; }
   .wrap.nav-in { gap: 6px; padding-top: 24px; padding-bottom: 24px; }
-  .wrap.hero-grid { padding-top: 44px; }
+  .wrap.hero-grid { padding-top: 32px; }
   .brand { padding: 6px 8px 6px 6px; gap: 6px; }
   .brand img { width: 30px; height: 30px; }
   .brand-t strong { font-size: 15px; }
