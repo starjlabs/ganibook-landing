@@ -92,6 +92,8 @@ a { color: inherit; }
 .btn.outline:hover { border-color: #2f8fff; transform: translateY(-2px); }
 .btn.sm { padding: 10px 20px; font-size: 14px; }
 .btn.lg { padding: 13px 28px; font-size: 16px; }
+/* Get Started buttons keep their previous width after shorter label */
+@media (min-width: 641px) { .btn.gs.sm { min-width: 156px; } .btn.gs.lg { min-width: 218px; } }
 .btn .arr { font-size: 18px; }
 .btn .play { font-size: 14px; opacity: .9; }
 
