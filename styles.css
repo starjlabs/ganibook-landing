@@ -533,3 +533,9 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .theme-toggle { width: 66px; height: 36px; }
   .hamb { width: 46px; height: 46px; font-size: 21px; display: flex; align-items: center; justify-content: center; }
 }
+
+.m-hint { display: none; }
+@media (max-width: 640px) {
+  .m-hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .m-hint-arrow { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-soft); color: #38bdf8; font-size: 16px; line-height: 1; }
+}
