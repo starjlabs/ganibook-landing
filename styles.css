@@ -489,8 +489,8 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .mg-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 800; color: var(--text); }
   .mg-head em { font-style: normal; font-weight: 600; font-size: 12px; color: var(--muted); }
   .mg-bal { margin-top: 10px; background: linear-gradient(135deg, #16a34a, #15803d); border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: 12px 14px; color: #fff; }
-  .mg-bal span { display: block; font-size: 13px; font-weight: 600; }
-  .mg-bal b { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: .2px; }
+  .mg-bal span { display: block; font-size: 13px; font-weight: 700; color: #ffffff; }
+  .mg-bal b { font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: .2px; color: #ffffff; }
   .mg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .mg-mini { border-radius: 10px; padding: 9px 12px; border: 1.5px solid var(--border); }
   .mg-mini span { display: block; font-size: 12px; font-weight: 700; }
