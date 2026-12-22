@@ -527,3 +527,9 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 34px; }
   .hamb { width: 36px; height: 36px; }
   .wrap.hero-grid { padding-top: 14px; }
 }
+
+@media (max-width: 640px) {
+  .nav-cta { gap: 14px; margin-left: auto; }
+  .theme-toggle { width: 66px; height: 36px; }
+  .hamb { width: 46px; height: 46px; font-size: 21px; display: flex; align-items: center; justify-content: center; }
+}
