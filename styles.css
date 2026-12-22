@@ -292,6 +292,7 @@ section { padding: 48px 0; }
 section h2 { font-size: 34px; letter-spacing: -.5px; margin-bottom: 10px; color: var(--text); }
 .sec-sub { color: var(--muted); font-size: 16.5px; margin-bottom: 36px; max-width: 620px; }
 .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.grid6 { grid-template-columns: repeat(3, 1fr); }
 .fcard {
   background: var(--card);
   border: 1px solid var(--border); border-radius: 16px;
