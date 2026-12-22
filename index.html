@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="GaniBook — Know Your Money">
 <meta name="twitter:description" content="GaniBook by Starj Labs — Know Your Money. A subscription-based money manager. Track income, expenses, lending, borrowing and debt repayments in one simple app.">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="styles.css?v=20261222f">
+<link rel="stylesheet" href="styles.css?v=20261222g">
 </head>
 <body>
 
@@ -146,7 +146,7 @@
       <button class="mt-tab" data-tab="how" role="tab" aria-selected="false">How it works</button>
       <button class="mt-tab" data-tab="questions" role="tab" aria-selected="false">Questions</button>
     </div>
-    <p class="m-hint">Tap below to see more <span class="m-hint-arrow">⌄</span></p>
+    <p class="m-hint" id="mHint">Tap a feature below to see more <span class="m-hint-arrow">⌄</span></p>
     <div class="mt-panel on" data-panel="features">
       <div class="acc"><button class="acc-h"><span class="acc-dot" style="background:#22c55e"></span><span class="acc-t">Track Income<small>Track your salary and other income</small></span><span class="acc-x">+</span></button><div class="acc-b">See salary, freelance and every other income in one place, month by month.</div></div>
       <div class="acc"><button class="acc-h"><span class="acc-dot" style="background:#ef4444"></span><span class="acc-t">Manage Expenses<small>Know where money goes</small></span><span class="acc-x">+</span></button><div class="acc-b">Groceries, rent, travel — every expense sits in its category, so the leak is easy to spot.</div></div>
@@ -158,7 +158,7 @@
     <div class="mt-panel" data-panel="how">
       <div class="acc"><button class="acc-h"><span class="acc-dot" style="background:#3b82f6"></span><span class="acc-t">1. Create your account<small>Just your name and email</small></span><span class="acc-x">+</span></button><div class="acc-b">Sign up in a minute and your own money book is ready.</div></div>
       <div class="acc"><button class="acc-h"><span class="acc-dot" style="background:#22c55e"></span><span class="acc-t">2. Add your accounts<small>Cash, bank, cards, wallets</small></span><span class="acc-x">+</span></button><div class="acc-b">Everything you use, in one place — no bank connection needed.</div></div>
-      <div class="acc"><button class="acc-h"><span class="acc-dot" style="background:#f59e0b"></span><span class="acc-t">3. Record as money moves<small>One entry, everywhere</small></span><span class="acc-x">+</span></button><div class="acc-b">One entry appears on your dashboard, transactions and reports automatically.</div></div>
+      <div class="acc"><button class="acc-h"><span class="acc-dot" style="background:#f59e0b"></span><span class="acc-t">3. Record your transactions<small>Every entry, reflected across your dashboard and reports</small></span><span class="acc-x">+</span></button><div class="acc-b">One entry appears on your dashboard, transactions and reports automatically.</div></div>
     </div>
     <div class="mt-panel" data-panel="questions">
       <div class="acc"><button class="acc-h"><span class="acc-dot" style="background:#22c55e"></span><span class="acc-t">Is GaniBook free?<small>Start and explore</small></span><span class="acc-x">+</span></button><div class="acc-b">GaniBook is a subscription-based money manager. You can start free and explore the app. No card is required to get started.</div></div>
@@ -174,6 +174,9 @@
   tabs.forEach(function(t){t.addEventListener('click',function(){
     tabs.forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t?'true':'false')});
     panels.forEach(function(p){p.classList.toggle('on',p.dataset.panel===t.dataset.tab)});
+    var hints={features:'Tap a feature below to see more',how:'Tap a step to see more',questions:'Tap a question to see the answer'};
+    var hint=document.getElementById('mHint');
+    if(hint){hint.firstChild.textContent=hints[t.dataset.tab]+' ';}
   })});
   document.querySelectorAll('.mt-panel').forEach(function(panel){
     panel.querySelectorAll('.acc-h').forEach(function(h){
