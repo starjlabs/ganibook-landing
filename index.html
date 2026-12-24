@@ -350,6 +350,15 @@
   });
   links.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') {
+      var href = e.target.getAttribute('href') || '';
+      var map = { '#features': 'features', '#how': 'how', '#faq': 'questions' };
+      if (window.innerWidth <= 760 && map[href]) {
+        e.preventDefault();
+        var tab = document.querySelector('.mt-tab[data-tab="' + map[href] + '"]');
+        if (tab) tab.click();
+        var sec = document.querySelector('.m-tabs');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      }
       links.classList.remove('open');
       hamb.setAttribute('aria-expanded', 'false');
       hamb.textContent = '☰';
